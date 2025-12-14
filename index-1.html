@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alpha Consulting Concept - KI-gestützte Prozessoptimierung für KMU. Sparen Sie 10 Stunden pro Woche durch intelligente Automatisierung.">
+    <title>Alpha Consulting Concept™ | KI-Beratung & Prozessoptimierung</title>
+    
+    <!-- Fonts: Distinctive, nicht generisch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           CSS VARIABLEN - ALPHA DESIGN SYSTEM
+           ======================================== */
+        :root {
+            /* Primärfarben: Dunkel & Tech */
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-elevated: #1a1a25;
+            
+            /* Akzentfarben */
+            --accent-gold: #f4c542;
+            --accent-cyan: #00d4ff;
+            --accent-orange: #ff6b35;
+            --accent-green: #00ff88;
+            --accent-red: #ff4757;
+            
+            /* Text */
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            
+            /* Radar-spezifisch */
+            --radar-police: #00d4ff;
+            --radar-user: #f4c542;
+            --radar-confirmed: #00ff88;
+            --radar-warning: #ff6b35;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 8rem;
+            
+            /* Typography */
+            --font-display: 'Space Mono', monospace;
+            --font-body: 'Sora', sans-serif;
+            
+            /* Borders & Effects */
+            --border-subtle: 1px solid rgba(255,255,255,0.08);
+            --glow-gold: 0 0 40px rgba(244, 197, 66, 0.3);
+            --glow-cyan: 0 0 40px rgba(0, 212, 255, 0.3);
+        }
+
+        /* ========================================
+           RESET & BASE
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: var(--border-subtle);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-gold);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-md);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-cta {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            box-shadow: var(--glow-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: var(--space-xl) var(--space-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background Grid */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(90deg, rgba(244, 197, 66, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(244, 197, 66, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        /* Glowing Orb */
+        .hero-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            right: -200px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: radial-gradient(circle, rgba(244, 197, 66, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: orbPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes orbPulse {
+            0%, 100% { opacity: 0.5; transform: translateY(-50%) scale(1); }
+            50% { opacity: 0.8; transform: translateY(-50%) scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            background: var(--bg-card);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+            border: var(--border-subtle);
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-family: var(--font-body);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent-gold);
+            position: relative;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: underline 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes underline {
+            to { transform: scaleX(1); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+            max-width: 500px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--glow-gold);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Hero Stats Card */
+        .hero-visual {
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .stats-card {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 16px;
+            padding: var(--space-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan));
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .stats-header h3 {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--accent-green);
+        }
+
+        .stats-live::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        .stats-number {
+            font-family: var(--font-display);
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            line-height: 1;
+            text-shadow: 0 0 60px rgba(244, 197, 66, 0.5);
+        }
+
+        .stats-unit {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-left: var(--space-xs);
+        }
+
+        .stats-label {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-top: var(--space-xs);
+        }
+
+        .stats-subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: var(--space-sm);
+            padding-top: var(--space-sm);
+            border-top: var(--border-subtle);
+        }
+
+        /* ========================================
+           SERVICES SECTION
+           ======================================== */
+        .services {
+            padding: var(--space-xl) var(--space-md);
+            background: var(--bg-card);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        .section-tag {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .service-card {
+            background: var(--bg-dark);
+            border: var(--border-subtle);
+            border-radius: 12px;
+            padding: var(--space-md);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(244, 197, 66, 0.3);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gold);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(244, 197, 66, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-sm);
+            font-size: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ========================================
+           RADAR SECTION (Mein Lohra Radar)
+           ======================================== */
+        .radar-section {
+            padding: var(--space-xl) var(--space-md);
+            position: relative;
+        }
+
+        .radar-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .radar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .radar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: var(--space-md);
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .radar-title-group h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .radar-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: radarPulse 2s infinite;
+        }
+
+        @keyframes radarPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(0, 212, 255, 0); }
+        }
+
+        .radar-title-group p {
+            color: var(--text-secondary);
+            margin-top: var(--space-xs);
+        }
+
+        .radar-filters {
+            display: flex;
+            gap: var(--space-xs);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Radar Feed */
+        .radar-feed {
+            display: grid;
+            gap: var(--space-sm);
+        }
+
+        .radar-item {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: 12px;
+            padding: var(--space-md);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: var(--space-md);
+            align-items: start;
+            transition: all 0.3s ease;
+        }
+
+        .radar-item:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateX(5px);
+        }
+
+        .radar-item-status {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.police { background: var(--radar-police); }
+        .status-indicator.user { background: var(--radar-user); }
+        .status-indicator.confirmed { background: var(--radar-confirmed); }
+        .status-indicator.warning { background: var(--radar-warning); }
+
+        .status-line {
+            width: 2px;
+            height: 40px;
+            background: var(--bg-elevated);
+        }
+
+        .radar-item-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .radar-item-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .radar-meta {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .radar-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .radar-tag.location {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--accent-orange);
+        }
+
+        .radar-item-time {
+            text-align: right;
+        }
+
+        .radar-item-time .date {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .radar-item-time .time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .radar-item-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-top: var(--space-xs);
+        }
+
+        .badge-police {
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--radar-police);
+        }
+
+        .badge-user {
+            background: rgba(244, 197, 66, 0.15);
+            color: var(--radar-user);
+        }
+
+        .badge-confirmed {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--radar-confirmed);
+        }
+
+        /* Melden Button */
+        .radar-cta {
+            text-align: center;
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: var(--border-subtle);
+        }
+
+        .btn-radar {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            color: var(--bg-dark);
+            font-weight: 700;
+        }
+
+        .btn-radar:hover {
+            box-shadow: var(--glow-cyan);
+        }
+
+        /* ========================================
+           CONTACT / CTA SECTION
+           ======================================== */
+        .cta-section {
+            padding: var(--space-xl) var(--space-md);
+            background: var(--bg-card);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: var(--space-sm);
+        }
+
+        .cta-content p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+            font-size: 1.1rem;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            padding: var(--space-lg) var(--space-md);
+            border-top: var(--border-subtle);
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: var(--space-sm);
+            max-width: 300px;
+        }
+
+        .footer-column h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: var(--space-md) auto 0;
+            padding-top: var(--space-md);
+            border-top: var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .footer-bottom p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-legal a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                order: 1;
+            }
+
+            .hero-visual {
+                order: 2;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: var(--space-md);
+                border-bottom: var(--border-subtle);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .radar-item {
+                grid-template-columns: 1fr;
+            }
+
+            .radar-item-status {
+                flex-direction: row;
+            }
+
+            .status-line {
+                width: 40px;
+                height: 2px;
+            }
+
+            .radar-item-time {
+                text-align: left;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --space-md: 1.5rem;
+                --space-lg: 3rem;
+                --space-xl: 5rem;
+            }
+
+            .stats-number {
+                font-size: 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         NAVIGATION
+         ======================================== -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">★</div>
+                <div class="logo-text">ALPHA<span>™</span></div>
+            </a>
+            
+            <button class="nav-toggle" aria-label="Menü öffnen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#leistungen">Leistungen</a></li>
+                <li><a href="#radar">Lohra Radar</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+
+            <a href="#kontakt" class="nav-cta">Beratung anfragen</a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-orb"></div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    Jetzt verfügbar in Hessen
+                </div>
+                
+                <h1>
+                    Ihre besten Mitarbeiter sind zu teuer für <span class="highlight">Routineaufgaben</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Alpha Consulting Concept integriert KI in Ihre Workflows. 
+                    Wir analysieren, optimieren und automatisieren – damit Ihr Team 
+                    sich auf das Wesentliche konzentrieren kann.
+                </p>
+                
+                <div class="hero-ctas">
+                    <a href="#kontakt" class="btn btn-primary">
+                        Kostenlose Analyse
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#leistungen" class="btn btn-secondary">
+                        Leistungen entdecken
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <h3>Durchschnittliche Zeitersparnis</h3>
+                        <span class="stats-live">Live-Daten</span>
+                    </div>
+                    
+                    <div class="stats-number">
+                        10<span class="stats-unit">%</span>
+                    </div>
+                    <div class="stats-label">Stunden / Woche pro Mitarbeiter</div>
+                    
+                    <p class="stats-subtext">
+                        Basierend auf Analysen von KMU-Workflows in Administration, 
+                        Vertrieb und Projektmanagement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SERVICES SECTION
+         ======================================== -->
+    <section id="leistungen" class="services">
+        <div class="section-header">
+            <p class="section-tag">Leistungen</p>
+            <h2 class="section-title">Was wir für Sie tun</h2>
+            <p class="section-subtitle">
+                Von der Analyse bis zur Umsetzung – wir begleiten Sie auf dem Weg 
+                zur intelligenten Automatisierung.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Workflow-Analyse</h3>
+                <p>
+                    Wir identifizieren zeitfressende Routinen in Ihrem Unternehmen 
+                    und zeigen konkrete Automatisierungspotenziale auf.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>KI-Integration</h3>
+                <p>
+                    Praxisnahe Einführung von ChatGPT, Claude & Co. in Ihren 
+                    Arbeitsalltag – mit maßgeschneiderten Prompts und Workflows.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Webentwicklung</h3>
+                <p>
+                    Professionelle Websites und Web-Apps – von der Landingpage 
+                    bis zur komplexen Plattform. Mobile-First, barrierefrei.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Social Media & Content</h3>
+                <p>
+                    Strategische Beratung und KI-gestützte Content-Erstellung 
+                    für Ihre digitale Präsenz.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎓</div>
+                <h3>Workshops & Schulungen</h3>
+                <p>
+                    Inhouse-Workshops für Teams: Praktische KI-Anwendungen, 
+                    die sofort im Arbeitsalltag einsetzbar sind.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Datenanalyse</h3>
+                <p>
+                    Aus Ihren Daten werden Erkenntnisse: Visualisierung, 
+                    Reporting und automatisierte Auswertungen.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MEIN LOHRA RADAR
+         ======================================== -->
+    <section id="radar" class="radar-section">
+        <div class="radar-container">
+            <div class="radar-header">
+                <div class="radar-title-group">
+                    <h2>
+                        <span class="radar-icon">📡</span>
+                        Mein Lohra Radar
+                    </h2>
+                    <p>Sicherheitsmeldungen für Kirchvers, Lohra & Umgebung</p>
+                </div>
+
+                <div class="radar-filters">
+                    <button class="filter-btn active">Alle</button>
+                    <button class="filter-btn">Polizei</button>
+                    <button class="filter-btn">Community</button>
+                    <button class="filter-btn">Bestätigt</button>
+                </div>
+            </div>
+
+            <div class="radar-feed">
+                <!-- Vorfall 1: Versuchter Einbruch -->
+                <article class="radar-item">
+                    <div class="radar-item-status">
+                        <span class="status-indicator confirmed"></span>
+                        <span class="status-line"></span>
+                    </div>
+                    <div class="radar-item-content">
+                        <h4>Versuchter Wohnungseinbruch – Zaunacker</h4>
+                        <p>
+                            Massive Hebelspuren an Haustür entdeckt. Kripo war zur 
+                            Spurensicherung vor Ort. Täter konnte nicht eindringen.
+                        </p>
+                        <div class="radar-meta">
+                            <span class="radar-tag">Einbruch</span>
+                            <span class="radar-tag location">Kirchvers</span>
+                        </div>
+                        <span class="radar-item-badge badge-confirmed">
+                            ✓ Durch Anzeige bestätigt
+                        </span>
+                    </div>
+                    <div class="radar-item-time">
+                        <div class="date">10.12.2025</div>
+                        <div class="time">Nacht</div>
+                    </div>
+                </article>
+
+                <!-- Vorfall 2: Autoaufbrüche -->
+                <article class="radar-item">
+                    <div class="radar-item-status">
+                        <span class="status-indicator police"></span>
+                        <span class="status-line"></span>
+                    </div>
+                    <div class="radar-item-content">
+                        <h4>Serie von Autoaufbrüchen – mehrere Straßen</h4>
+                        <p>
+                            Täter prüften systematisch Türgriffe. Betroffene Straßen: 
+                            Burggarten, Auf den Beeten, Gießener Landstraße. 
+                            Videoaufnahmen zeigen hell gekleidete Personen.
+                        </p>
+                        <div class="radar-meta">
+                            <span class="radar-tag">PKW-Aufbruch</span>
+                            <span class="radar-tag location">Kirchvers</span>
+                        </div>
+                        <span class="radar-item-badge badge-police">
+                            🔗 Polizei bestätigt
+                        </span>
+                    </div>
+                    <div class="radar-item-time">
+                        <div class="date">20.11.2025</div>
+                        <div class="time">ca. 03:00</div>
+                    </div>
+                </article>
+
+                <!-- Vorfall 3: Kennzeichendiebstahl -->
+                <article class="radar-item">
+                    <div class="radar-item-status">
+                        <span class="status-indicator user"></span>
+                        <span class="status-line"></span>
+                    </div>
+                    <div class="radar-item-content">
+                        <h4>Kennzeichendiebstahl – Ludwigstraße</h4>
+                        <p>
+                            Beide amtliche Kennzeichen (vorne + hinten) entwendet. 
+                            Könnte Vorbereitung weiterer Straftaten sein.
+                        </p>
+                        <div class="radar-meta">
+                            <span class="radar-tag">Diebstahl</span>
+                            <span class="radar-tag location">Kirchvers</span>
+                        </div>
+                        <span class="radar-item-badge badge-user">
+                            📝 Von Nutzer gemeldet
+                        </span>
+                    </div>
+                    <div class="radar-item-time">
+                        <div class="date">20.11.2025</div>
+                        <div class="time">Nacht</div>
+                    </div>
+                </article>
+
+                <!-- Vorfall 4: Bad Endbach -->
+                <article class="radar-item">
+                    <div class="radar-item-status">
+                        <span class="status-indicator police"></span>
+                        <span class="status-line"></span>
+                    </div>
+                    <div class="radar-item-content">
+                        <h4>Rammbock-Einbruch in Fahrradgeschäft</h4>
+                        <p>
+                            Professioneller Einbruch: Schaufenster mit Fahrzeug zerstört. 
+                            Über 20 E-Bikes gestohlen. Weißer Transporter gesichtet.
+                        </p>
+                        <div class="radar-meta">
+                            <span class="radar-tag">Schwerer Einbruch</span>
+                            <span class="radar-tag location">Bad Endbach</span>
+                        </div>
+                        <span class="radar-item-badge badge-police">
+                            🔗 Polizei bestätigt
+                        </span>
+                    </div>
+                    <div class="radar-item-time">
+                        <div class="date">08.12.2025</div>
+                        <div class="time">Nacht</div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="radar-cta">
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-sm);">
+                    Haben Sie etwas Verdächtiges beobachtet?
+                </p>
+                <a href="melden.html" class="btn btn-radar">
+                    📝 Vorfall melden
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         CTA SECTION
+         ======================================== -->
+    <section id="kontakt" class="cta-section">
+        <div class="cta-content">
+            <h2>Bereit für den nächsten Schritt?</h2>
+            <p>
+                Lassen Sie uns in einem kostenlosen 30-Minuten-Gespräch herausfinden, 
+                wie viel Zeit Ihr Team sparen kann.
+            </p>
+            <a href="mailto:kontakt@alpha-consulting.de" class="btn btn-primary">
+                Kostenlose Beratung anfragen
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">★</div>
+                    <div class="logo-text">ALPHA<span>™</span></div>
+                </a>
+                <p>
+                    KI-gestützte Prozessoptimierung für kleine und mittelständische 
+                    Unternehmen in Hessen und deutschlandweit.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Leistungen</h4>
+                <ul>
+                    <li><a href="#leistungen">Workflow-Analyse</a></li>
+                    <li><a href="#leistungen">KI-Integration</a></li>
+                    <li><a href="#leistungen">Webentwicklung</a></li>
+                    <li><a href="#leistungen">Workshops</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Projekt</h4>
+                <ul>
+                    <li><a href="#radar">Lohra Radar</a></li>
+                    <li><a href="melden.html">Vorfall melden</a></li>
+                    <li><a href="tipps.html">Präventionstipps</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li><a href="mailto:kontakt@alpha-consulting.de">E-Mail</a></li>
+                    <li><a href="tel:+4917XXXXXXXX">Telefon</a></li>
+                    <li>35102 Lohra, Hessen</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Alpha Consulting Concept™. Alle Rechte vorbehalten.</p>
+            <div class="footer-legal">
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT
+         ======================================== -->
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Active navigation state on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Radar Filter (Demo-Funktionalität)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // Hier könnte später echte Filter-Logik implementiert werden
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate service cards on scroll
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Animate radar items on scroll
+        document.querySelectorAll('.radar-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-30px)';
+            item.style.transition = `all 0.5s ease ${index * 0.15}s`;
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

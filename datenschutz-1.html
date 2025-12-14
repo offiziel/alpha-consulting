@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Datenschutzerklärung von Alpha Consulting Concept - Informationen zur Verarbeitung Ihrer personenbezogenen Daten">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Datenschutzerklärung | Alpha Consulting Concept™</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           CSS VARIABLEN
+           ======================================== */
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-elevated: #1a1a25;
+            
+            --accent-gold: #f4c542;
+            --accent-cyan: #00d4ff;
+            --accent-green: #00ff88;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+            
+            --font-display: 'Space Mono', monospace;
+            --font-body: 'Sora', sans-serif;
+            
+            --border-subtle: 1px solid rgba(255,255,255,0.08);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        /* ========================================
+           RESET & BASE
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: var(--border-subtle);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-gold);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-md);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            padding: calc(80px + var(--space-lg)) var(--space-md) var(--space-md);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ========================================
+           MAIN CONTENT
+           ======================================== */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--space-md) var(--space-xl);
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .toc h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--accent-gold);
+        }
+
+        .toc ol {
+            margin-left: var(--space-md);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .toc li {
+            margin-bottom: var(--space-xs);
+        }
+
+        .toc a {
+            color: var(--text-secondary);
+        }
+
+        .toc a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Legal Sections */
+        .legal-section {
+            background: var(--bg-card);
+            border: var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            scroll-margin-top: 100px;
+        }
+
+        .legal-section h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .legal-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: var(--space-md);
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .legal-section h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: var(--space-sm);
+            margin-bottom: var(--space-xs);
+            color: var(--accent-cyan);
+        }
+
+        .legal-section p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .legal-section ul,
+        .legal-section ol {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-left: var(--space-md);
+            margin-bottom: var(--space-sm);
+        }
+
+        .legal-section li {
+            margin-bottom: var(--space-xs);
+        }
+
+        .legal-section strong {
+            color: var(--text-primary);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: rgba(0, 255, 136, 0.08);
+            border-left: 3px solid var(--accent-green);
+            padding: var(--space-sm);
+            margin: var(--space-sm) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm);
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            margin: var(--space-sm) 0;
+        }
+
+        .contact-box p {
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .placeholder {
+            color: var(--accent-gold);
+            background: rgba(244, 197, 66, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-md);
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        /* Last Updated */
+        .last-updated {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: var(--border-subtle);
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            padding: var(--space-md);
+            border-top: var(--border-subtle);
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--text-secondary);
+            margin: 0 var(--space-sm);
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: var(--space-md);
+                border-bottom: var(--border-subtle);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .legal-section {
+                padding: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         NAVIGATION
+         ======================================== -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">★</div>
+                <div class="logo-text">ALPHA<span>™</span></div>
+            </a>
+            
+            <button class="nav-toggle" aria-label="Menü öffnen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#leistungen">Leistungen</a></li>
+                <li><a href="index.html#radar">Lohra Radar</a></li>
+                <li><a href="index.html#kontakt">Kontakt</a></li>
+            </ul>
+
+            <a href="index.html#kontakt" class="nav-cta">Beratung anfragen</a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         PAGE HEADER
+         ======================================== -->
+    <header class="page-header">
+        <h1>Datenschutzerklärung</h1>
+        <p>Informationen zur Verarbeitung Ihrer personenbezogenen Daten</p>
+    </header>
+
+    <!-- ========================================
+         MAIN CONTENT
+         ======================================== -->
+    <main class="main-content">
+        
+        <a href="index.html" class="back-link">
+            ← Zurück zur Startseite
+        </a>
+
+        <!-- Inhaltsverzeichnis -->
+        <nav class="toc">
+            <h2>📑 Inhaltsverzeichnis</h2>
+            <ol>
+                <li><a href="#verantwortlicher">Verantwortlicher</a></li>
+                <li><a href="#uebersicht">Übersicht der Verarbeitungen</a></li>
+                <li><a href="#rechtsgrundlagen">Rechtsgrundlagen</a></li>
+                <li><a href="#hosting">Hosting und Server</a></li>
+                <li><a href="#kontakt">Kontaktaufnahme</a></li>
+                <li><a href="#radar">Mein Lohra Radar (Meldeformular)</a></li>
+                <li><a href="#webanalyse">Webanalyse und Cookies</a></li>
+                <li><a href="#rechte">Ihre Rechte</a></li>
+                <li><a href="#aenderungen">Änderungen dieser Erklärung</a></li>
+            </ol>
+        </nav>
+
+        <!-- 1. Verantwortlicher -->
+        <section id="verantwortlicher" class="legal-section">
+            <h2>1. Verantwortlicher</h2>
+            <p>
+                Verantwortlich für die Datenverarbeitung auf dieser Website ist:
+            </p>
+            <div class="contact-box">
+                <p><strong>Alpha Consulting Concept</strong></p>
+                <p>Patrick Holger Starke</p>
+                <p>
+                    <span class="placeholder">[Straße + Hausnummer]</span><br>
+                    35102 Lohra<br>
+                    Deutschland
+                </p>
+                <p>E-Mail: <span class="placeholder">[deine@email.de]</span></p>
+            </div>
+        </section>
+
+        <!-- 2. Übersicht -->
+        <section id="uebersicht" class="legal-section">
+            <h2>2. Übersicht der Verarbeitungen</h2>
+            
+            <h3>Arten der verarbeiteten Daten</h3>
+            <ul>
+                <li>Bestandsdaten (z.B. Namen, Adressen – nur bei freiwilliger Angabe)</li>
+                <li>Kontaktdaten (z.B. E-Mail – nur bei freiwilliger Angabe)</li>
+                <li>Inhaltsdaten (z.B. Texteingaben in Formularen)</li>
+                <li>Nutzungsdaten (z.B. besuchte Seiten, Zugriffszeit)</li>
+                <li>Meta-/Kommunikationsdaten (z.B. IP-Adressen, Browsertyp)</li>
+            </ul>
+
+            <h3>Kategorien betroffener Personen</h3>
+            <ul>
+                <li>Besucher und Nutzer dieser Website</li>
+                <li>Personen, die das Meldeformular "Mein Lohra Radar" nutzen</li>
+                <li>Personen, die Kontakt mit uns aufnehmen</li>
+            </ul>
+
+            <h3>Zwecke der Verarbeitung</h3>
+            <ul>
+                <li>Bereitstellung der Website und ihrer Funktionen</li>
+                <li>Beantwortung von Kontaktanfragen</li>
+                <li>Bearbeitung von Meldungen im "Mein Lohra Radar"</li>
+                <li>Sicherheitsmaßnahmen</li>
+            </ul>
+        </section>
+
+        <!-- 3. Rechtsgrundlagen -->
+        <section id="rechtsgrundlagen" class="legal-section">
+            <h2>3. Rechtsgrundlagen</h2>
+            <p>
+                Die Verarbeitung Ihrer Daten erfolgt auf Basis folgender Rechtsgrundlagen 
+                der DSGVO:
+            </p>
+            <ul>
+                <li>
+                    <strong>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO):</strong> 
+                    Wenn Sie uns Ihre Einwilligung zur Verarbeitung erteilen, z.B. beim 
+                    Absenden des Meldeformulars.
+                </li>
+                <li>
+                    <strong>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO):</strong> 
+                    Wenn die Verarbeitung zur Erfüllung eines Vertrags oder vorvertraglicher 
+                    Maßnahmen erforderlich ist.
+                </li>
+                <li>
+                    <strong>Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO):</strong> 
+                    Wenn die Verarbeitung zur Wahrung unserer berechtigten Interessen 
+                    erforderlich ist, z.B. für die Sicherheit der Website.
+                </li>
+            </ul>
+        </section>
+
+        <!-- 4. Hosting -->
+        <section id="hosting" class="legal-section">
+            <h2>4. Hosting und Server</h2>
+            
+            <h3>GitHub Pages</h3>
+            <p>
+                Diese Website wird bei <strong>GitHub Pages</strong> (GitHub Inc., 
+                88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) gehostet.
+            </p>
+            <p>
+                Beim Besuch dieser Website werden automatisch folgende Daten in 
+                Server-Logfiles erfasst:
+            </p>
+            <ul>
+                <li>IP-Adresse des anfragenden Rechners</li>
+                <li>Datum und Uhrzeit der Anfrage</li>
+                <li>Name und URL der abgerufenen Datei</li>
+                <li>Übertragene Datenmenge</li>
+                <li>Browsertyp und -version</li>
+                <li>Verwendetes Betriebssystem</li>
+                <li>Referrer URL (zuvor besuchte Seite)</li>
+            </ul>
+            <p>
+                Diese Daten werden zur Sicherstellung eines reibungslosen Verbindungsaufbaus 
+                und zur Systemsicherheit erhoben. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO 
+                (berechtigtes Interesse).
+            </p>
+            <p>
+                Weitere Informationen finden Sie in der 
+                <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">
+                    Datenschutzerklärung von GitHub
+                </a>.
+            </p>
+
+            <h3>Datenübermittlung in Drittländer</h3>
+            <p>
+                GitHub Inc. ist in den USA ansässig. Die Datenübermittlung erfolgt auf Grundlage 
+                von Standardvertragsklauseln der EU-Kommission. GitHub ist zudem unter dem 
+                EU-US Data Privacy Framework zertifiziert.
+            </p>
+        </section>
+
+        <!-- 5. Kontakt -->
+        <section id="kontakt" class="legal-section">
+            <h2>5. Kontaktaufnahme</h2>
+            <p>
+                Wenn Sie uns per E-Mail, Telefon oder über ein Kontaktformular kontaktieren, 
+                werden Ihre Angaben zur Bearbeitung der Anfrage und für den Fall von 
+                Anschlussfragen bei uns gespeichert.
+            </p>
+            <p>
+                <strong>Verarbeitete Daten:</strong> Name, E-Mail-Adresse, Nachrichteninhalt 
+                sowie weitere von Ihnen freiwillig mitgeteilte Daten.
+            </p>
+            <p>
+                <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche 
+                Maßnahmen) und Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der 
+                Bearbeitung von Anfragen).
+            </p>
+            <p>
+                <strong>Speicherdauer:</strong> Ihre Daten werden gelöscht, sobald Ihre Anfrage 
+                abschließend bearbeitet wurde und keine gesetzlichen Aufbewahrungspflichten 
+                entgegenstehen.
+            </p>
+        </section>
+
+        <!-- 6. Mein Lohra Radar -->
+        <section id="radar" class="legal-section">
+            <h2>6. Mein Lohra Radar (Meldeformular)</h2>
+            
+            <div class="highlight-box">
+                <p>
+                    <strong>Wichtig:</strong> Die Angabe Ihres Namens und Ihrer E-Mail-Adresse 
+                    ist im Meldeformular <strong>freiwillig</strong>. Sie können Meldungen 
+                    vollständig anonym abgeben.
+                </p>
+            </div>
+
+            <h3>Zweck der Datenverarbeitung</h3>
+            <p>
+                Das Meldeformular "Mein Lohra Radar" ermöglicht es Bürgern, 
+                Sicherheitsvorfälle in der Region Kirchvers/Lohra zu melden. 
+                Die Meldungen dienen ausschließlich der Information der lokalen Gemeinschaft 
+                und ersetzen keine Anzeige bei der Polizei.
+            </p>
+
+            <h3>Verarbeitete Daten</h3>
+            <ul>
+                <li><strong>Pflichtangaben:</strong> Art des Vorfalls, Beschreibung, Ortsteil, Datum</li>
+                <li><strong>Optionale Angaben:</strong> Straße/Bereich, Uhrzeit, Polizeistatus, Name, E-Mail</li>
+            </ul>
+
+            <h3>Formulardienstleister: Formspree</h3>
+            <p>
+                Für die technische Verarbeitung des Meldeformulars nutzen wir den Dienst 
+                <strong>Formspree</strong> (Formspree, Inc., 1005 Gravenstein Hwy N #102, 
+                Sebastopol, CA 95472, USA).
+            </p>
+            <p>
+                Wenn Sie das Formular absenden, werden Ihre Eingaben über die Server von 
+                Formspree an uns per E-Mail weitergeleitet. Formspree speichert die Daten 
+                für 30 Tage auf ihren Servern.
+            </p>
+            <p>
+                Weitere Informationen: 
+                <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">
+                    Datenschutzerklärung von Formspree
+                </a>
+            </p>
+
+            <h3>Rechtsgrundlage</h3>
+            <p>
+                Die Verarbeitung erfolgt auf Grundlage Ihrer <strong>Einwilligung</strong> 
+                (Art. 6 Abs. 1 lit. a DSGVO), die Sie durch Aktivieren der Datenschutz-Checkbox 
+                und Absenden des Formulars erteilen.
+            </p>
+
+            <h3>Veröffentlichung von Meldungen</h3>
+            <p>
+                Gemeldete Vorfälle können nach Prüfung auf der Website veröffentlicht werden. 
+                Dabei werden <strong>niemals</strong> personenbezogene Daten 
+                (Name, E-Mail) veröffentlicht. Es werden nur die sachlichen Informationen 
+                zum Vorfall angezeigt (Art, Ort, Datum, Beschreibung in anonymisierter Form).
+            </p>
+
+            <h3>Speicherdauer</h3>
+            <p>
+                Ihre Meldung wird solange gespeichert, wie sie für die Sicherheitsinformation 
+                relevant ist, maximal jedoch 12 Monate. Danach wird sie automatisch gelöscht. 
+                Sie können jederzeit die Löschung Ihrer Meldung verlangen.
+            </p>
+        </section>
+
+        <!-- 7. Webanalyse und Cookies -->
+        <section id="webanalyse" class="legal-section">
+            <h2>7. Webanalyse und Cookies</h2>
+            
+            <h3>Cookies</h3>
+            <p>
+                Diese Website verwendet <strong>keine Tracking-Cookies</strong> und 
+                <strong>keine Analyse-Tools</strong> wie Google Analytics.
+            </p>
+            <p>
+                Es werden lediglich technisch notwendige Cookies verwendet, die für die 
+                Funktion der Website erforderlich sind (z.B. für die Navigation). 
+                Diese Cookies werden nach dem Schließen des Browsers automatisch gelöscht.
+            </p>
+
+            <h3>Lokale Speicherung</h3>
+            <p>
+                Für bestimmte Funktionen (z.B. das Speichern Ihrer Formular-Eingaben bei 
+                Abbruch) kann der Local Storage Ihres Browsers verwendet werden. 
+                Diese Daten verlassen niemals Ihren Browser und werden nicht an uns übermittelt.
+            </p>
+        </section>
+
+        <!-- 8. Ihre Rechte -->
+        <section id="rechte" class="legal-section">
+            <h2>8. Ihre Rechte</h2>
+            <p>
+                Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:
+            </p>
+
+            <h4>Auskunftsrecht (Art. 15 DSGVO)</h4>
+            <p>
+                Sie können Auskunft darüber verlangen, ob und welche personenbezogenen Daten 
+                wir von Ihnen verarbeiten.
+            </p>
+
+            <h4>Recht auf Berichtigung (Art. 16 DSGVO)</h4>
+            <p>
+                Sie können die Berichtigung unrichtiger Daten verlangen.
+            </p>
+
+            <h4>Recht auf Löschung (Art. 17 DSGVO)</h4>
+            <p>
+                Sie können die Löschung Ihrer Daten verlangen, sofern keine gesetzlichen 
+                Aufbewahrungspflichten entgegenstehen.
+            </p>
+
+            <h4>Recht auf Einschränkung (Art. 18 DSGVO)</h4>
+            <p>
+                Sie können unter bestimmten Voraussetzungen die Einschränkung der 
+                Verarbeitung verlangen.
+            </p>
+
+            <h4>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</h4>
+            <p>
+                Sie können verlangen, Ihre Daten in einem strukturierten, gängigen 
+                Format zu erhalten.
+            </p>
+
+            <h4>Widerspruchsrecht (Art. 21 DSGVO)</h4>
+            <p>
+                Sie können der Verarbeitung Ihrer Daten widersprechen, wenn diese auf 
+                berechtigten Interessen basiert.
+            </p>
+
+            <h4>Widerruf der Einwilligung (Art. 7 Abs. 3 DSGVO)</h4>
+            <p>
+                Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die 
+                Zukunft widerrufen.
+            </p>
+
+            <h4>Beschwerderecht</h4>
+            <p>
+                Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. 
+                Die für uns zuständige Aufsichtsbehörde ist:
+            </p>
+            <div class="contact-box">
+                <p><strong>Der Hessische Beauftragte für Datenschutz und Informationsfreiheit</strong></p>
+                <p>
+                    Postfach 3163<br>
+                    65021 Wiesbaden<br>
+                    Telefon: 0611 1408-0<br>
+                    E-Mail: poststelle@datenschutz.hessen.de
+                </p>
+            </div>
+        </section>
+
+        <!-- 9. Änderungen -->
+        <section id="aenderungen" class="legal-section">
+            <h2>9. Änderungen dieser Datenschutzerklärung</h2>
+            <p>
+                Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie an 
+                geänderte Rechtslagen oder bei Änderungen des Dienstes anzupassen. 
+                Die jeweils aktuelle Fassung finden Sie stets auf dieser Seite.
+            </p>
+        </section>
+
+        <p class="last-updated">
+            Stand: Dezember 2025
+        </p>
+
+    </main>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+        <p>
+            © 2025 Alpha Consulting Concept™
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </p>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT
+         ======================================== -->
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scroll für TOC Links
+        document.querySelectorAll('.toc a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
